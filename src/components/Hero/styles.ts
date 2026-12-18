@@ -59,28 +59,20 @@ export const HeroContentComponent = styled.div`
 export const SignatureWrapper = styled.div`
   position: relative;
   display: inline-block;
-  margin-bottom: 0.5rem;
 
   h1 {
     margin: 0;
     color: ${(props) => props.theme["beige-400"]};
     font-size: 3.25rem;
-    line-height: 1.4;
+    line-height: 1.2;
+    /* espaço para a perna do "j" não encostar no subtítulo */
+    padding: 0 0.15em 0.45em;
     font-family: "AmsterdamTwo", cursive;
     font-weight: 700;
 
     @media (min-width: 720px) {
       font-size: 5rem;
     }
-  }
-
-  hr {
-    position: absolute;
-    top: 78%;
-    left: 0;
-    width: 100%;
-    border: none;
-    border-top: 1px solid ${(props) => props.theme["beige-400"]};
   }
 `;
 

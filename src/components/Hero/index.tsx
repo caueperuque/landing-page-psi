@@ -15,7 +15,6 @@ export const Hero = () => (
     <HeroContentComponent>
       <SignatureWrapper>
         <h1>Thais Araujo</h1>
-        <hr aria-hidden="true" />
       </SignatureWrapper>
       <HeroParagraph>Psicologia e Psicanálise</HeroParagraph>
       <HeroParagraph as="p" $small>
