@@ -8,7 +8,12 @@ export const FooterLayout = styled.footer`
   padding: 3rem 1.25rem calc(7rem + env(safe-area-inset-bottom));
 
   @media (min-width: 720px) {
-    padding: 3.5rem 1.5rem 3rem;
+    /* espaço embaixo para os botões flutuantes não cobrirem o rodapé */
+    padding: 3.5rem 1.5rem 8rem;
+  }
+
+  @media (min-width: 1280px) {
+    padding-bottom: 3rem;
   }
 
   a {
@@ -23,22 +28,43 @@ export const FooterLayout = styled.footer`
 export const FooterInner = styled.div`
   max-width: 1120px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 2rem;
   font-size: 0.95rem;
   line-height: 1.6;
 
-  .identidade .nome {
-    font-family: "AmsterdamTwo", cursive;
-    font-size: 2.5rem;
-    line-height: 1.6;
-    margin-bottom: 0.75rem;
-    color: ${(props) => props.theme["beige-400"]};
+  .topo {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+
+    @media (min-width: 720px) {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 3rem;
+    }
+  }
+
+  .identidade {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+
+    .nome {
+      font-family: "AmsterdamTwo", cursive;
+      font-size: 2.75rem;
+      line-height: 1.2;
+      /* a fonte cursiva tem descendentes longos (o "j"): espaço extra embaixo */
+      padding: 0 0 0.75em 0.2em;
+      color: ${(props) => props.theme["beige-400"]};
+    }
   }
 
   .contatos {
     list-style: none;
+    display: flex;
+    flex-direction: column;
 
     a {
       display: inline-flex;
@@ -65,17 +91,6 @@ export const FooterInner = styled.div`
     font-size: 0.85rem;
     opacity: 0.85;
   }
-
-  @media (min-width: 900px) {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 4rem;
-
-    > :first-child,
-    > #privacidade,
-    > .copy {
-      grid-column: 1 / -1;
-    }
-  }
 `;
 
 export const CrisisNote = styled.p`
@@ -92,7 +107,8 @@ export const CrisisNote = styled.p`
 
 export const Privacy = styled.details`
   border-top: 1px solid rgba(242, 217, 201, 0.3);
-  padding-top: 1rem;
+  border-bottom: 1px solid rgba(242, 217, 201, 0.3);
+  padding: 0.5rem 0;
 
   summary {
     display: flex;
@@ -124,5 +140,6 @@ export const Privacy = styled.details`
     gap: 0.75rem;
     padding-top: 0.5rem;
     max-width: 70ch;
+    padding-bottom: 1rem;
   }
 `;
