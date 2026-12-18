@@ -18,6 +18,8 @@ export const GlobalStyle = createGlobalStyle`
     }
 
     html {
+        /* sem o "elástico" ao chegar no topo/fim da página (iOS 16+, Android, macOS) */
+        overscroll-behavior-y: none;
         scrollbar-color: ${(props) => props.theme["beige-700"]} ${(props) => props.theme["beige-400"]};
         -webkit-text-size-adjust: 100%;
     }
@@ -29,6 +31,7 @@ export const GlobalStyle = createGlobalStyle`
     }
 
     body {
+        overscroll-behavior-y: none;
         background-color: ${(props) => props.theme["beige-500"]};
         color: ${(props) => props.theme.text};
         font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
