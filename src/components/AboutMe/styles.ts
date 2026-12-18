@@ -43,3 +43,48 @@ export const ImageComponent = styled.div`
     }
   }
 `;
+
+export const AboutMeCta = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid ${(props) => props.theme["beige-600"]};
+  max-width: 64ch;
+
+  p {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    background: ${(props) => props.theme["beige-700"]};
+    color: ${(props) => props.theme.white};
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+
+    svg {
+      font-size: 1.25rem;
+    }
+
+    &:hover {
+      background: ${(props) => props.theme["olive-green-500"]};
+    }
+  }
+
+  @media (max-width: 599px) {
+    a {
+      align-self: stretch;
+      justify-content: center;
+    }
+  }
+`;

@@ -135,6 +135,12 @@ export const FieldError = styled.p`
 export const FormNote = styled.p`
   font-size: 0.85rem;
   color: ${(props) => props.theme["text-muted"]};
+
+  a {
+    color: ${(props) => props.theme["beige-700"]};
+    font-weight: 500;
+    text-underline-offset: 3px;
+  }
 `;
 
 export const Button = styled.button`

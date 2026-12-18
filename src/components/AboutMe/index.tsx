@@ -1,5 +1,8 @@
 import { motion } from "framer-motion";
-import ProfileImg from "../../assets/AboutMe/profile.jpeg";
+import { FaWhatsapp } from "react-icons/fa";
+import Profile480 from "../../assets/AboutMe/profile-480.webp";
+import Profile828 from "../../assets/AboutMe/profile-828.webp";
+import { whatsappLink } from "../../utils/contact";
 import { fadeInUp, staggerContainer } from "../../utils/animations";
 import {
   Prose,
@@ -7,7 +10,7 @@ import {
   SectionTitle,
   TitleRule,
 } from "../../styles/layout";
-import { AboutMeCard, Credential, ImageComponent } from "./styles";
+import { AboutMeCard, AboutMeCta, Credential, ImageComponent } from "./styles";
 
 export const AboutMe = () => {
   return (
@@ -23,7 +26,9 @@ export const AboutMe = () => {
           <motion.div variants={fadeInUp}>
             <ImageComponent>
               <img
-                src={ProfileImg}
+                src={Profile828}
+                srcSet={`${Profile480} 480w, ${Profile828} 828w`}
+                sizes="(min-width: 900px) 300px, 19rem"
                 alt="Thais Araujo, psicóloga e psicanalista"
                 width={828}
                 height={1443}
@@ -66,6 +71,18 @@ export const AboutMe = () => {
                 em Presidente Prudente.
               </p>
             </Prose>
+
+            <AboutMeCta>
+              <p>Se fizer sentido para você, podemos conversar.</p>
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FaWhatsapp aria-hidden="true" />
+                Agendar uma conversa
+              </a>
+            </AboutMeCta>
           </motion.div>
         </AboutMeCard>
       </motion.div>

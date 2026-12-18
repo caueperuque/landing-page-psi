@@ -1,5 +1,6 @@
 import styled, { css } from "styled-components";
-import bgMobile from "../../assets/Hero/bg-mobile.jpeg";
+// foto do consultório em WebP (258 KB -> ~60 KB); aparece com 12% de opacidade, então a compressão não aparece
+import bgMobile from "../../assets/Hero/bg.webp";
 
 export const HeroLayoutComponent = styled.header`
   position: relative;

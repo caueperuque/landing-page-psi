@@ -6,6 +6,8 @@ import { SocialMediaButtons } from "./components/SocialMediaButtons";
 import { HeroBackgroundImage } from "./components/Hero/styles";
 import { Divisor } from "./components/Divisor";
 import { Presentation } from "./components/Presentation";
+import { HowToStart } from "./components/HowToStart";
+import { Footer } from "./components/Footer";
 
 export const Home = () => {
   return (
@@ -17,10 +19,13 @@ export const Home = () => {
         <Divisor />
         <AboutMe />
         <Divisor />
+        <HowToStart />
+        <Divisor />
         <FAQ />
         <Divisor />
         <Contact />
       </main>
+      <Footer />
       <SocialMediaButtons />
     </>
   );

@@ -73,3 +73,12 @@ O site já tinha uma identidade visual bonita e coerente (paleta terrosa, assina
 - `bg-mobile.jpeg` (265 KB) e `profile.jpeg` (111 KB) podem virar WebP/AVIF com tamanhos responsivos.
 - Bundle JS de 483 KB (153 KB gzip): framer-motion + styled-components; aceitável para o site, mas dá para enxugar.
 - Chaves do EmailJS estão no código (é o padrão do EmailJS, mas vale ativar a lista de domínios permitidos no painel deles).
+
+## Rodada 2 (18/12/2026)
+
+- Seção "Como começar" (3 passos) entre "Sobre mim" e "Dúvidas frequentes", com chamada para o WhatsApp.
+- Chamada "Agendar uma conversa" no fim de "Sobre mim".
+- Rodapé com aviso de crise (CVV 188, SAMU 192), CRP, contatos e "Privacidade e uso dos seus dados" (LGPD); o "Saiba mais" do formulário abre esse trecho.
+- Dados estruturados (JSON-LD) e robots.txt para a busca local.
+- Imagens em WebP: fundo 258 KB → 65 KB; retrato 108 KB → 23 KB no celular / 52 KB no desktop.
+- Pendentes com a Thais: endereço/bairro e link do Maps; novas perguntas para o FAQ; validar o texto de privacidade e o de "Como começar".

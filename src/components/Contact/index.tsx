@@ -268,7 +268,16 @@ export const Contact = () => {
             </Field>
 
             <FormNote>
-              Seus dados são usados só para responder a este contato.
+              Seus dados são usados só para responder a este contato.{" "}
+              <a
+                href="#privacidade"
+                onClick={() => {
+                  const d = document.getElementById("privacidade");
+                  if (d instanceof HTMLDetailsElement) d.open = true;
+                }}
+              >
+                Saiba mais
+              </a>
             </FormNote>
 
             <Button type="submit" disabled={isSubmitting}>

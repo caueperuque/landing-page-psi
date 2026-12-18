@@ -35,15 +35,8 @@ export const GlobalStyle = createGlobalStyle`
         -webkit-font-smoothing: antialiased;
     }
 
-    /* espaço no fim da página para os botões flutuantes não cobrirem o "Enviar" no celular */
     main {
-        padding-bottom: 7rem;
-    }
-
-    @media (min-width: 720px) {
-        main {
-            padding-bottom: 4rem;
-        }
+        padding-bottom: 4rem;
     }
 
     img {
