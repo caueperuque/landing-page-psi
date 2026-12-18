@@ -1,4 +1,5 @@
 import { FaInstagram, FaWhatsapp } from "react-icons/fa";
+import { INSTAGRAM_URL, whatsappLink } from "../../utils/contact";
 import {
   InstagramButtonContainer,
   SocialMediaButtonsLayout,
@@ -7,22 +8,22 @@ import {
 
 export const SocialMediaButtons = () => {
   return (
-    <SocialMediaButtonsLayout>
-      <WhatsappButtonContainer>
-        <a
-          href="https://wa.me/+5518996667981"
-          target="_blank"
-        >
-          <FaWhatsapp className="icon_social-media" />
-        </a>
+    <SocialMediaButtonsLayout aria-label="Atalhos de contato">
+      <WhatsappButtonContainer
+        href={whatsappLink()}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Conversar no WhatsApp"
+      >
+        <FaWhatsapp aria-hidden="true" />
       </WhatsappButtonContainer>
-      <InstagramButtonContainer>
-        <a
-          href="https://www.instagram.com/thaisaraujopsic/"
-          target="_blank"
-        >
-          <FaInstagram className="icon_social-media" />
-        </a>
+      <InstagramButtonContainer
+        href={INSTAGRAM_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Abrir o Instagram"
+      >
+        <FaInstagram aria-hidden="true" />
       </InstagramButtonContainer>
     </SocialMediaButtonsLayout>
   );

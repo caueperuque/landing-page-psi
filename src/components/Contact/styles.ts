@@ -1,184 +1,211 @@
-import { styled } from 'styled-components';
+import { styled } from "styled-components";
+import { SectionCard } from "../../styles/layout";
 
-export const ContactLayoutComponent = styled.div`
-  /* padding: 1rem; */
-
-  input,
-  textarea {
-    background-color: transparent;
-    border: 1px solid ${(props) => props.theme["beige-400"]};
-    border-radius: 0.2rem;
-    padding: 0.5rem;
-    padding-left: 1rem;
-    font-size: 0.8rem;
-    color: ${(props) => props.theme["gray-600"]};
-
-    outline: none;
-    box-shadow: none;
-
-    :focus {
-      border-color: ${(props) => props.theme["beige-600"]};
-      outline: none;
-      box-shadow: none;
-    }
-  }
-
-  @media (min-width: 720px) {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 4rem;
-  }
-`;
-
-export const ContactContentComponent = styled.div`
-  font-family: "Poppins";
-  background-color: ${(props) => props.theme["beige-300"]};
+export const ContactCard = styled(SectionCard)`
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  padding: 1rem 1rem;
+  gap: 2.5rem;
+  margin-bottom: 0;
 
-  @media (min-width: 720px) {
-    flex-direction: row;
-    justify-content: space-between;
-    gap: 10rem;
-    padding: 2rem 2rem;
-    width: 95%;
-    border-radius: 0.2rem;
+  @media (min-width: 900px) {
+    display: grid;
+    grid-template-columns: minmax(16rem, 22rem) 1fr;
+    gap: 4rem;
   }
 `;
 
-export const TitleComponent = styled.div`
-  margin-bottom: 1.5rem;
-`;
-
-export const Divisor = styled.div`
-  border: 1px solid ${(props) => props.theme["beige-400"]};
-  width: 30%;
-  @media (min-width: 720px) {
-    width: 50%;
-  }
-`;
-
-export const DataContactComponent = styled.div`
-  gap: 1.5rem;
+export const ContactIntro = styled.div`
   display: flex;
   flex-direction: column;
-  margin-bottom: 2rem;
+  gap: 1.25rem;
+
+  > p {
+    line-height: 1.7;
+    max-width: 34ch;
+  }
 `;
 
-export const DataContactContentComponent = styled.div`
+export const DataContactComponent = styled.ul`
+  list-style: none;
   display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.8rem;
+  flex-direction: column;
+  gap: 0.25rem;
+`;
 
-  a {
-    text-decoration: none;
-    color: ${(props) => props.theme["gray-600"]};
+export const DataContactItem = styled.li`
+  a,
+  .static {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    color: ${(props) => props.theme.text};
+    text-decoration: none;
+    font-size: 0.98rem;
+    word-break: break-word;
+  }
+
+  a:hover span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  svg {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: ${(props) => props.theme["beige-700"]};
   }
 `;
 
 export const FormComponent = styled.form`
   display: flex;
   flex-direction: column;
-  flex: 1;
-  gap: 2rem;
-  @media (min-width: 720px) {
-    padding: 1rem;
-  }
+  gap: 1.25rem;
 `;
 
 export const FieldsComponent = styled.div`
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+
+  @media (min-width: 600px) {
+    grid-template-columns: 1fr 1fr;
+
+    > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
+`;
+
+export const Field = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  @media (min-width: 720px) {
-    flex-direction: row;
-    justify-content: space-between;
+  gap: 0.4rem;
+
+  label {
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    font-size: 1rem; /* 16px: evita o zoom automático do iPhone ao focar */
+    line-height: 1.5;
+    background-color: rgba(255, 255, 255, 0.55);
+    border: 1px solid ${(props) => props.theme["beige-600"]};
+    border-radius: 0.25rem;
+    color: ${(props) => props.theme.text};
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+
+    &::placeholder {
+      color: ${(props) => props.theme["text-muted"]};
+      opacity: 0.8;
+    }
+
+    &:focus {
+      outline: none;
+      background-color: ${(props) => props.theme.white};
+      border-color: ${(props) => props.theme["beige-700"]};
+      box-shadow: 0 0 0 3px rgba(107, 58, 33, 0.25);
+    }
+
+    &[aria-invalid="true"] {
+      border-color: ${(props) => props.theme.error};
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 9rem;
   }
 `;
 
-export const InputComponent = styled.input`
-  font-size: 1rem;
-  @media (min-width: 720px) {
-    width: 32%;
-  }
+export const FieldError = styled.p`
+  font-size: 0.875rem;
+  color: ${(props) => props.theme.error};
 `;
 
-export const TextAreaComponent = styled.textarea`
-  font-size: 1rem;
-  font-family: "Poppins";
+export const FormNote = styled.p`
+  font-size: 0.85rem;
+  color: ${(props) => props.theme["text-muted"]};
 `;
 
 export const Button = styled.button`
-  cursor: pointer;
-  background-color: ${(props) => props.theme["beige-600"]};
-  padding: 1rem;
-  border: none;
-  border-radius: 0.2rem;
-  color: ${(props) => props.theme["gray-300"]};
-  font-family: "Poppins";
-  width: 100%;
-  display: flex;
+  align-self: stretch;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
-
-  &:disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
-  }
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.85rem 2rem;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  background-color: ${(props) => props.theme["beige-700"]};
+  color: ${(props) => props.theme.white};
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
 
   &:not(:disabled):hover {
-    background-color: ${(props) => props.theme["beige-700"] || "#8B7355"};
+    background-color: ${(props) => props.theme["olive-green-500"]};
   }
 
-  @media (min-width: 720px) {
-    width: 30%;
+  &:disabled {
+    opacity: 0.75;
+    cursor: progress;
+  }
+
+  .spinner {
+    animation: spin 1s linear infinite;
   }
 
   @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (min-width: 600px) {
+    align-self: flex-start;
   }
 `;
 
-export const NotificacaoComponent = styled.div<{ tipo: 'sucesso' | 'erro' }>`
+export const NotificacaoComponent = styled.div<{ $tipo: "sucesso" | "erro" }>`
   position: fixed;
-  top: 20px;
-  right: 20px;
-  background-color: ${(props) => 
-    props.tipo === 'sucesso' ? '#4CAF50' : '#f44336'
-  };
-  color: white;
-  padding: 1rem 1.5rem;
+  left: 50%;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(26rem, calc(100% - 2rem));
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
   border-radius: 0.5rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  font-family: "Poppins";
-  font-size: 0.9rem;
-  max-width: 350px;
+  background-color: ${(props) =>
+    props.$tipo === "sucesso" ? props.theme.success : props.theme.error};
+  color: ${(props) => props.theme.white};
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  font-size: 0.95rem;
+  line-height: 1.5;
   z-index: 9999;
-  animation: slideIn 0.3s ease-out;
 
-  @keyframes slideIn {
-    from {
-      transform: translateX(100%);
-      opacity: 0;
-    }
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
-  }
-
-  @media (max-width: 720px) {
-    top: 10px;
-    right: 10px;
-    left: 10px;
-    max-width: none;
+  button {
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: -0.75rem -0.75rem -0.75rem auto;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 1.5rem;
+    cursor: pointer;
   }
 `;

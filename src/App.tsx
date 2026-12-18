@@ -1,16 +1,16 @@
+import { MotionConfig } from "framer-motion";
 import { ThemeProvider } from "styled-components";
 import { defaultTheme } from "./styles/themes/default";
 import { GlobalStyle } from "./styles/global";
 import { Home } from "./Home";
-// import { Home } from "./home";
 
 export function App() {
   return (
-    <>
-      <ThemeProvider theme={defaultTheme}>
-        <Home />
+    <ThemeProvider theme={defaultTheme}>
+      <MotionConfig reducedMotion="user">
         <GlobalStyle />
-      </ThemeProvider>
-    </>
+        <Home />
+      </MotionConfig>
+    </ThemeProvider>
   );
 }

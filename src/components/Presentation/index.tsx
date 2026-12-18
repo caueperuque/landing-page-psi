@@ -1,22 +1,23 @@
 import { ReactNode, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
-// import SalaImg from "../../assets/Presentation/sala.jpeg";
 import { fadeInUp, topicTransition } from "../../utils/animations";
+import {
+  Prose,
+  SectionCard,
+  SectionShell,
+  SectionTitle,
+  TitleRule,
+} from "../../styles/layout";
 import {
   ArrowButton,
   BulletListComponent,
-  Dot,
-  DotsContainer,
-  HeaderDivisor,
-  // ImageComponent,
   NavigationComponent,
-  PresentationContentComponent,
-  PresentationLayoutComponent,
-  PresentationTextComponent,
-  PresentationTextHeaderComponent,
   ReferenceText,
   TopicComponent,
+  TopicPanel,
+  TopicTab,
+  TopicTabs,
 } from "./styles";
 
 interface Topico {
@@ -26,7 +27,7 @@ interface Topico {
 
 const topicos: Topico[] = [
   {
-    titulo: "",
+    titulo: "O que é uma análise",
     conteudo: (
       <>
         <p>
@@ -120,36 +121,59 @@ export const Presentation = () => {
 
   const totalTopicos = topicos.length;
   const topico = topicos[topicoAtual];
+  const ehPrimeiro = topicoAtual === 0;
+  const ehUltimo = topicoAtual === totalTopicos - 1;
 
-  const handleAnterior = () => {
-    if (topicoAtual <= 0) return;
-    setTopicoAtual((prev) => prev - 1);
-  };
-
-  const handleProximo = () => {
-    if (topicoAtual >= totalTopicos - 1) return;
-    setTopicoAtual((prev) => prev + 1);
+  const irPara = (indice: number) => {
+    if (indice < 0 || indice > totalTopicos - 1) return;
+    setTopicoAtual(indice);
   };
 
   return (
-    <motion.div
-      variants={fadeInUp}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: false, amount: 0.2 }}
-    >
-      <PresentationLayoutComponent>
-        <PresentationContentComponent>
-          {/*<ImageComponent>
-            <img src={SalaImg} alt="Sala de atendimento" />
-          </ImageComponent>*/}
-          <PresentationTextComponent>
-            <PresentationTextHeaderComponent>
-              <h1>A sessão de análise: um trabalho a dois</h1>
-              <HeaderDivisor />
-            </PresentationTextHeaderComponent>
+    <SectionShell id="sessao" aria-labelledby="sessao-titulo">
+      <motion.div
+        variants={fadeInUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+        style={{ width: "100%", display: "flex", justifyContent: "center" }}
+      >
+        <SectionCard>
+          <header>
+            <SectionTitle id="sessao-titulo">
+              A sessão de análise: um trabalho a dois
+            </SectionTitle>
+            <TitleRule aria-hidden="true" />
+          </header>
 
-            <AnimatePresence mode="wait">
+          <TopicTabs role="tablist" aria-label="Tópicos sobre a análise">
+            {topicos.map((t, index) => (
+              <TopicTab
+                key={t.titulo}
+                role="tab"
+                id={`topico-tab-${index}`}
+                aria-selected={index === topicoAtual}
+                aria-controls="topico-painel"
+                tabIndex={index === topicoAtual ? 0 : -1}
+                $ativo={index === topicoAtual}
+                onClick={() => irPara(index)}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowRight") irPara(topicoAtual + 1);
+                  if (e.key === "ArrowLeft") irPara(topicoAtual - 1);
+                }}
+              >
+                <span className="numero">{String(index + 1).padStart(2, "0")}</span>
+                {t.titulo}
+              </TopicTab>
+            ))}
+          </TopicTabs>
+
+          <TopicPanel
+            id="topico-painel"
+            role="tabpanel"
+            aria-labelledby={`topico-tab-${topicoAtual}`}
+          >
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={topicoAtual}
                 variants={topicTransition}
@@ -158,49 +182,44 @@ export const Presentation = () => {
                 exit="exit"
               >
                 <TopicComponent>
-                  <h2>{topico.titulo}</h2>
-                  {topico.conteudo}
+                  <h3>{topico.titulo}</h3>
+                  <Prose>{topico.conteudo}</Prose>
                 </TopicComponent>
               </motion.div>
             </AnimatePresence>
+          </TopicPanel>
 
-            <NavigationComponent aria-label="Navegação entre tópicos">
-              <ArrowButton
-                onClick={handleAnterior}
-                disabled={topicoAtual === 0}
-                aria-label="Tópico anterior"
-              >
-                <ChevronLeftIcon />
-              </ArrowButton>
+          <NavigationComponent aria-label="Navegação entre tópicos">
+            <ArrowButton
+              type="button"
+              onClick={() => irPara(topicoAtual - 1)}
+              disabled={ehPrimeiro}
+            >
+              <ChevronLeftIcon aria-hidden="true" />
+              <span className="rotulo">Anterior</span>
+            </ArrowButton>
 
-              <DotsContainer>
-                {topicos.map((_, index) => (
-                  <Dot
-                    key={index}
-                    $ativo={index === topicoAtual}
-                    onClick={() => setTopicoAtual(index)}
-                    aria-label={`Ir para tópico ${index + 1}`}
-                  />
-                ))}
-              </DotsContainer>
+            <span className="contador" aria-live="polite">
+              {topicoAtual + 1} de {totalTopicos}
+            </span>
 
-              <ArrowButton
-                onClick={handleProximo}
-                disabled={topicoAtual === totalTopicos - 1}
-                aria-label="Próximo tópico"
-              >
-                <ChevronRightIcon />
-              </ArrowButton>
-            </NavigationComponent>
+            <ArrowButton
+              type="button"
+              onClick={() => irPara(topicoAtual + 1)}
+              disabled={ehUltimo}
+            >
+              <span className="rotulo">Próximo</span>
+              <ChevronRightIcon aria-hidden="true" />
+            </ArrowButton>
+          </NavigationComponent>
 
-            <ReferenceText>
-              Texto de autoria própria. Referência bibliográfica: "Para que
-              serve uma análise? E outros ateliês." Marion Minerbo. Vol. 1.
-              Editora Blucher, 2024.
-            </ReferenceText>
-          </PresentationTextComponent>
-        </PresentationContentComponent>
-      </PresentationLayoutComponent>
-    </motion.div>
+          <ReferenceText>
+            Texto de autoria própria. Referência bibliográfica: "Para que serve
+            uma análise? E outros ateliês." Marion Minerbo. Vol. 1. Editora
+            Blucher, 2024.
+          </ReferenceText>
+        </SectionCard>
+      </motion.div>
+    </SectionShell>
   );
 };

@@ -22,4 +22,12 @@ export const defaultTheme = {
   "gray-500": "#999999" /* neutro médio */,
   "gray-600": "#666666" /* escuro suave */,
   "gray-700": "#333333" /* quase preto */,
+
+  /* Texto e estados (contraste AA medido sobre beige-300/400 e olive-green-100) */
+  text: "#4a3a31",
+  "text-muted": "#6b5546",
+  error: "#9c2a1f",
+  success: "#2e6b3a",
+  whatsapp: "#265953",
+  instagram: "#9a6688",
 };

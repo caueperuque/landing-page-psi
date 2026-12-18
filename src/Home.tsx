@@ -10,16 +10,18 @@ import { Presentation } from "./components/Presentation";
 export const Home = () => {
   return (
     <>
-      <HeroBackgroundImage />
-      <SocialMediaButtons />
+      <HeroBackgroundImage aria-hidden="true" />
       <Hero />
-      <Presentation />
-      <Divisor />
-      <AboutMe />
-      <Divisor />
-      <FAQ />
-      <Divisor />
-      <Contact />
+      <main id="conteudo">
+        <Presentation />
+        <Divisor />
+        <AboutMe />
+        <Divisor />
+        <FAQ />
+        <Divisor />
+        <Contact />
+      </main>
+      <SocialMediaButtons />
     </>
   );
 };

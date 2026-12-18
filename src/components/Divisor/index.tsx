@@ -4,13 +4,13 @@ import { DivisorContainer, DivisorElement } from "./styles";
 
 export const Divisor = () => {
   return (
-    <DivisorContainer>
+    <DivisorContainer aria-hidden="true">
       <motion.div
         variants={scaleX}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: false, amount: 0.2 }}
-        style={{ width: "95%", originX: 0.5 }}
+        viewport={{ once: true, amount: 0.15 }}
+        style={{ width: "min(1120px, 100% - 2.5rem)", originX: 0.5 }}
       >
         <DivisorElement />
       </motion.div>
